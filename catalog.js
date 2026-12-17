@@ -27,3 +27,4 @@ const games = [
     copy:['Step into a TV quiz studio. Practice solo or join a room with friends on Android and Windows. In Team Decision, everyone votes before the team answer is revealed.','ادخل استوديو مسابقات تلفزيوني. اتدرّب لوحدك أو العب مع صحابك على أندرويد وويندوز. في تحدّي الفريق، كل لاعب بيصوّت قبل إعلان إجابة الفريق.']
   }
 ]
+module.exports = games

@@ -2,43 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASSC Game Studio — Chef’s Harbor</title>
-<meta name="description" content="Explore Chef’s Harbor, a cozy cooking and renovation puzzle game from independent game studio ASSC.">
-<link rel="icon" href="media/app_icon_512x512.png">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chef’s Harbor | ASSC Studio</title>
+<meta name="description" content="Run a little diner by the sea. Merge ingredients to discover recipes, fill orders and put your earnings toward a new kitchen or a garden terrace.">
+<meta property="og:image" content="https://yousef-wagdy.github.io/assc-studio/media/app_icon_512x512.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="main.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
 </head>
-<body id="top">
-<header><nav class="wrap">
-<a href="index.html" class="brand" dir="ltr">ASSC</a>
-<a href="index.html#games" data-ar="ألعابنا">Games</a>
-<a href="legal.html" data-ar="المستندات">Legal</a>
-<button id="lang" lang="ar">العربية</button>
-</nav></header>
-<main>
-<section class="hero">
-<img id="scene" src="media/pier_fixed.webp" alt="" fetchpriority="high">
-<div class="wrap stage">
-<div class="copy">
-<div class="label" data-ar="لعبة الاستوديو المميزة">Featured game</div>
-<h1 dir="ltr">Chef’s<br><span>Harbor</span></h1>
-<p data-ar="ادمج المكونات، حضّر طلبات الزباين، وجدّد مطعمك على البحر في لعبة ألغاز هادية على أندرويد.">Merge ingredients, serve hungry guests and bring a seaside diner back to life in this cozy Android puzzle game.</p>
-<a class="cta" href="#game"><span data-ar="اكتشف اللعبة">Explore the game</span><span aria-hidden="true">↓</span></a>
-</div>
-<div class="controls" dir="ltr"><button id="prev" aria-label="Previous scene">←</button><div aria-live="polite"><small id="count">01 / 07</small><strong id="place">Sunset Pier</strong></div><button id="next" aria-label="Next scene">→</button></div>
-</div>
-</section>
-<section class="wrap detail" id="game">
-<div>
-<div class="label" data-ar="داخل اللعبة">Inside the game</div>
-<h2 data-ar="من أول طلب لحد افتتاح مطعمك">From first order to grand opening</h2>
-<p data-ar="ابدأ بفرن صغير. ادمج قطعتين متشابهتين عشان تكتشف وصفة جديدة، وقدّمها للزبون اللي مستنيها.">Start with a little oven. Match two identical items to discover a new recipe, then serve it to the guest waiting at the counter.</p>
-<p data-ar="استخدم مكسبك لتصليح الرصيف وتجديد المطبخ واختيار ديكور المطعم على ذوقك.">Spend your earnings on fixing the pier, renovating the kitchen and choosing the finishing touches for your diner.</p>
-</div>
-<div class="shots"><img loading="lazy" src="media/screenshot_1.jpg" alt="Chef’s Harbor puzzle board" data-alt="لوحة دمج المكونات"><img loading="lazy" src="media/screenshot_2.jpg" alt="Pier renovation" data-alt="تجديد الرصيف"></div>
-</section>
-
-</main>
-<footer class="wrap"><b dir="ltr">© ASSC</b><a href="https://yousef-wagdy.github.io/chefs-harbor-privacy.html" data-ar="سياسة الخصوصية">Privacy policy</a><a href="https://yousef-wagdy.github.io/chefs-harbor-terms.html" data-ar="شروط الاستخدام">Terms of service</a></footer>
-</body></html>
+<body data-page="chefs-harbor"><header><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><nav id="links"><a href="index.html#games">Our games</a>
+<a href="index.html#studio">About us</a>
+<a href="support.html">Support</a>
+<a href="legal.html">Terms &amp; privacy</a></nav>
+<button id="lang" lang="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12H22"></path></svg>العربية</button>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button></div></header>
+<main><section class="banner" style="--tone:#a64317"><div class="wrap detail">
+ <img src="media/app_icon_512x512.png" alt=""><div><a href="index.html#games">‹ All games</a>
+ <h1><bdi>Chef’s Harbor</bdi></h1><strong>Merge puzzle · Android</strong><p>Run a little diner by the sea. Merge ingredients to discover recipes, fill orders and put your earnings toward a new kitchen or a garden terrace.</p>
+ <a class="btn" href="#gallery">See screenshots ↓</a></div></div></section>
+ <section id="gallery" class="wrap block"><h2>Game preview</h2>
+ <div class="shots"><button data-shot="0"><img src="media/screenshot_1.jpg" alt="Chef’s Harbor — 1" loading="lazy"></button><button data-shot="1"><img src="media/screenshot_2.jpg" alt="Chef’s Harbor — 2" loading="lazy"></button><button data-shot="2"><img src="media/garden_fixed.webp" alt="Chef’s Harbor — 3" loading="lazy"></button><button data-shot="3"><img src="media/kitchen_fixed.webp" alt="Chef’s Harbor — 4" loading="lazy"></button><button data-shot="4"><img src="media/pier_fixed.webp" alt="Chef’s Harbor — 5" loading="lazy"></button><button data-shot="5"><img src="media/cafe_fixed.webp" alt="Chef’s Harbor — 6" loading="lazy"></button><button data-shot="6"><img src="media/street_fixed.webp" alt="Chef’s Harbor — 7" loading="lazy"></button><button data-shot="7"><img src="media/terrace_fixed.webp" alt="Chef’s Harbor — 8" loading="lazy"></button><button data-shot="8"><img src="media/diner_fixed.webp" alt="Chef’s Harbor — 9" loading="lazy"></button></div>
+ <p>Development images. The final game may look different.</p>
+ <div class="row"><div class="docs"><a href="https://yousef-wagdy.github.io/chefs-harbor-privacy.html">Privacy policy ↗</a>
+<a href="https://yousef-wagdy.github.io/chefs-harbor-terms.html">Terms of service ↗</a>
+</div><a href="support.html?game=chefs-harbor">Game support <span class="arrow" aria-hidden="true">→</span></a></div></section>
+ <section class="more"><div class="wrap block"><h2>More games</h2><div class="grid"><a class="card" href="tangle-island.html" data-pc="false">
+<img loading="lazy" src="media/icon_512_play.png" alt=""><h3><bdi>Tangle Island</bdi></h3>
+<span>Logic puzzle</span></a><a class="card" href="egg-wars.html" data-pc="false">
+<img loading="lazy" src="media/AppIconFull.png" alt=""><h3><bdi>Egg Wars: Survival</bdi></h3>
+<span>Survival adventure</span></a><a class="card" href="strike-legends.html" data-pc="false">
+<img loading="lazy" src="media/app_icon_preview.png" alt=""><h3><bdi>Strike Legends</bdi></h3>
+<span>Football career</span></a><a class="card" href="show-time.html" data-pc="true">
+<img loading="lazy" src="media/mic.png" alt=""><h3><bdi>SHOW TIME: Ultimate Show</bdi></h3>
+<span>Quiz show</span></a></div></div></section></main>
+<footer><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><div class="links"><a href="index.html#games">Our games</a>
+<a href="index.html#studio">About us</a>
+<a href="support.html">Support</a>
+<a href="legal.html">Terms &amp; privacy</a></div><span dir="ltr">© ASSC Studio</span></div></footer>
+<dialog aria-label="Media viewer"><button id="close" aria-label="Close">×</button><div id="viewer"></div></dialog></body>
+</html>

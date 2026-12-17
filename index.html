@@ -2,39 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASSC Studio — Mobile &amp; PC Games</title>
-<meta name="description" content="ASSC is an independent game studio for mobile and PC. Explore our games and find the privacy policy and terms for each title.">
-<meta property="og:image" content="https://yousef-wagdy.github.io/assc-studio/media/studio.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile &amp; PC Games | ASSC Studio</title>
+<meta name="description" content="Explore ASSC Studio games for mobile and PC, player support, terms and privacy policies.">
+<meta property="og:image" content="https://yousef-wagdy.github.io/assc-studio/media/worlds.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="studio.css">
-<script defer src="studio.js"></script>
+<link rel="stylesheet" href="main.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
 </head>
-<body>
-<header><nav class="wrap">
-<a class="logo" href="./"><img src="media/wordmark.png" alt="ASSC Studio"></a>
-<a href="./#games" data-ar="ألعابنا">Games</a>
-<a href="./#studio" data-ar="الاستوديو">Studio</a>
-<a href="legal.html" data-ar="الشروط والخصوصية">Legal</a>
-<button id="lang" lang="ar">العربية</button>
-</nav></header>
-<main>
-<div class="hero"><div class="cast" aria-hidden="true"><img src="media/c10.png" alt=""><img src="media/chef.png" alt=""></div>
-<h1><img src="media/studio.png" alt="ASSC Studio — Mobile &amp; PC Games" fetchpriority="high"></h1>
-<div class="actions">
-<a class="primary" href="#games"><span data-ar="اكتشف ألعابنا">Explore games</span> ↓</a>
-<button id="play"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg><span data-ar="شاهد المقدمة">Watch intro</span></button>
-</div></div>
-<dialog aria-label="ASSC Studio"><button id="close" aria-label="Close">×</button><video src="media/intro.mp4" controls playsinline preload="none"></video></dialog>
-<section id="games" class="wrap">
-<h2 data-ar="ألعابنا">Our games</h2>
-<div id="catalog"></div>
-</section>
-<section id="studio" class="wrap">
-<div><h2 data-ar="عن الاستوديو">The studio</h2><img class="sailor" src="media/c03.png" alt=""></div>
-<div><p data-ar="ASSC استوديو مستقل لتطوير ألعاب الموبايل والكمبيوتر. بنحب الألعاب اللي بتديك فرصة تبني حاجة بإيدك. بنبدأ بفكرة بسيطة زي دمج مكوّنين، ونبني حواليها عالم بشخصيات وأماكن تقدر تغيّرها على ذوقك.">ASSC is an independent studio making games for mobile and PC. We love games that let you build something of your own. We start with a simple action, like merging two ingredients, and give it a world of characters to meet and places to make your own.</p>
-<a class="link" href="https://github.com/yousef-wagdy/assc-studio/issues" data-ar="تواصل معنا على GitHub ↗">Contact us on GitHub ↗</a></div>
-</section>
-</main>
-<footer class="wrap"><span dir="ltr">© ASSC Studio</span><a href="legal.html" data-ar="الشروط والخصوصية">Terms &amp; privacy</a></footer>
-</body></html>
+<body data-page="home"><header><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><nav id="links"><a href="#games">Our games</a>
+<a href="#studio">About us</a>
+<a href="support.html">Support</a>
+<a href="legal.html">Terms &amp; privacy</a></nav>
+<button id="lang" lang="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12H22"></path></svg>العربية</button>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">☰</button></div></header>
+<main><section class="hero"><div class="wrap">
+ <h1>Big worlds.<br><em>Pure fun.</em></h1>
+ <p>We’re ASSC Studio, an independent team making games for mobile and PC.</p>
+ <div class="actions"><a class="btn" href="#games">Explore games <span class="arrow" aria-hidden="true">→</span></a>
+ <button class="play"><span aria-hidden="true">▶</span> Watch intro</button></div></div>
+ <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 1Q420 70 858 26T1440 20V50H0Z"></path></svg></section>
+ <section class="wrap block" id="games"><div class="bar"><h2>Our games</h2>
+ <div class="filters"><button data-filter="0" aria-pressed="true">All games</button><button data-filter="1" aria-pressed="false">Mobile</button><button data-filter="2" aria-pressed="false">PC</button></div></div>
+ <div class="grid"><a class="card" href="chefs-harbor.html" data-pc="false">
+<img loading="lazy" src="media/app_icon_512x512.png" alt=""><h3><bdi>Chef’s Harbor</bdi></h3>
+<span>Merge puzzle</span></a><a class="card" href="tangle-island.html" data-pc="false">
+<img loading="lazy" src="media/icon_512_play.png" alt=""><h3><bdi>Tangle Island</bdi></h3>
+<span>Logic puzzle</span></a><a class="card" href="egg-wars.html" data-pc="false">
+<img loading="lazy" src="media/AppIconFull.png" alt=""><h3><bdi>Egg Wars: Survival</bdi></h3>
+<span>Survival adventure</span></a><a class="card" href="strike-legends.html" data-pc="false">
+<img loading="lazy" src="media/app_icon_preview.png" alt=""><h3><bdi>Strike Legends</bdi></h3>
+<span>Football career</span></a><a class="card" href="show-time.html" data-pc="true">
+<img loading="lazy" src="media/mic.png" alt=""><h3><bdi>SHOW TIME: Ultimate Show</bdi></h3>
+<span>Quiz show</span></a></div></section>
+ <section id="studio"><div class="wrap split">
+ <div class="art"><img loading="lazy" src="media/pier_fixed.webp" alt=""><img loading="lazy" src="media/chef.png" alt=""></div>
+ <div><h2>Inside ASSC</h2><p>We build games around moments you can change with one move. A perfectly placed free kick. The last thread coming loose. A team vote that flips the result.</p>
+ <p>Our projects range from solo puzzles on Android to a quiz show that brings mobile and PC players into the same room.</p>
+ <button class="play"><span aria-hidden="true">▶</span> Watch intro</button></div></div></section>
+ <section class="wrap block help"><h2>Need a hand?</h2><a class="btn" href="support.html">Player support <span class="arrow" aria-hidden="true">→</span></a></section></main>
+<footer><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><div class="links"><a href="#games">Our games</a>
+<a href="#studio">About us</a>
+<a href="support.html">Support</a>
+<a href="legal.html">Terms &amp; privacy</a></div><span dir="ltr">© ASSC Studio</span></div></footer>
+<dialog aria-label="Media viewer"><button id="close" aria-label="Close">×</button><div id="viewer"></div></dialog></body>
+</html>

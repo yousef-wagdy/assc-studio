@@ -5,16 +5,20 @@ const home = page==='home'
 let ar = navigator.language.startsWith('ar')
 try { ar = (localStorage.getItem('language') || navigator.language).startsWith('ar') } catch {}
 const langParam=new URLSearchParams(location.search).get('lang')
-if(langParam==='ar'||langParam==='en')ar=langParam==='ar'
+if(langParam==='ar'||langParam==='en'){
+ ar=langParam==='ar'
+ try{localStorage.setItem('language',langParam)}catch{}
+}
 const t = (en,arabic)=>ar?arabic:en
 const label = pair=>t(...pair)
 const path = home?'':'index.html'
 const arrow = '<span class="arrow" aria-hidden="true">→</span>'
+const originBadge = `<a class="egypt" href="studio.html"><span class="flag" aria-hidden="true"></span>${t('Made in Egypt','صنع في مصر')}</a>`
 const play = '<span aria-hidden="true">▶</span> '+t('Watch intro','شاهد المقدمة')
 const issues = 'https://github.com/yousef-wagdy/assc-studio/issues'
 const logo = '<a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a>'
 const nav = `<a href="${path}#games">${t('Our games','ألعابنا')}</a>
-<a href="${path}#studio">${t('About us','عن الاستوديو')}</a>
+<a href="studio.html">${t('Our studio','الاستوديو')}</a>
 <a href="support.html">${t('Support','الدعم')}</a>
 <a href="legal.html">${t('Terms & privacy','الشروط والخصوصية')}</a>`
 const platform = g=>g.pc?t('Android & Windows','أندرويد وويندوز'):t('Android','أندرويد')
@@ -27,26 +31,27 @@ ${!g.privacy&&!g.terms?t('No documents published yet','لم تُنشر مستن�
 const headline = (title,body)=>`<section class="banner"><div class="wrap"><h1>${title}</h1><p>${body}</p></div></section>`
 function front(){
  return `<section class="hero"><div class="wrap">
- <h1>${t('Big worlds.','عوالم كبيرة.')}<br><em>${t('Pure fun.','متعة خالصة.')}</em></h1>
- <p>${t('We’re ASSC Studio, an independent team making games for mobile and PC.','إحنا ASSC Studio، فريق مستقل بيطوّر ألعاب للموبايل والكمبيوتر.')}</p>
+ ${originBadge}<h1>${t('From Egypt.','من مصر')}<br><em>${t('For you.','بنلعب سوا.')}</em></h1>
+ <p>${t('ASSC is an independent Egyptian studio building games for mobile and PC.','إحنا ASSC Studio، استوديو مصري مستقل بيطوّر ألعاب للموبايل والكمبيوتر.')}</p>
  <div class="actions"><a class="btn" href="#games">${t('Explore games','اكتشف ألعابنا')} ${arrow}</a>
- <button class="play">${play}</button></div></div>
+ <a class="play tourLink" href="studio.html#tour"><span aria-hidden="true">★</span>${t('Play the tour','العب الجولة')}</a></div></div>
  <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 1Q420 70 858 26T1440 20V50H0Z"/></svg></section>
  <section class="wrap block" id="games"><div class="bar"><h2>${t('Our games','ألعابنا')}</h2>
  <div class="filters">${[t('All games','الكل'),t('Mobile','موبايل'),'PC'].map((v,i)=>`<button data-filter="${i}" aria-pressed="${i===0}">${v}</button>`).join('')}</div></div>
  <div class="grid">${games.map(card).join('')}</div></section>
  <section id="studio"><div class="wrap split">
- <div class="art"><img loading="lazy" src="media/pier_fixed.webp" alt=""><img loading="lazy" src="media/chef.png" alt=""></div>
- <div><h2>${t('Inside ASSC','عن ASSC')}</h2><p>${t('We build games around moments you can change with one move. A perfectly placed free kick. The last thread coming loose. A team vote that flips the result.','بنصمّم ألعاب ممكن تغيّر نتيجتها بحركة واحدة. ضربة حرة في الزاوية، آخر خيط بيتفك، أو صوت واحد بيغيّر نتيجة الفريق.')}</p>
- <p>${t('Our projects range from solo puzzles on Android to a quiz show that brings mobile and PC players into the same room.','مشاريعنا بتبدأ من ألغاز بتلعبها لوحدك على أندرويد، وبتوصل لمسابقة بتجمع لاعبي الموبايل والكمبيوتر في غرفة واحدة.')}</p>
- <button class="play">${play}</button></div></div></section>
+ <a class="postcard" href="studio.html"><img loading="lazy" src="media/nile.png" alt="${t('The Nile at sunset','النيل وقت الغروب')}"><span>★ <b id="discoveries">0</b> / 5</span></a>
+ <div><h2>${t('A trip down the Nile','فسحة على النيل')}</h2>
+ <p>${t('Five stops, five games. Follow the clues from the rooftop pitch to the riverside restaurant and discover our Egyptian studio.','خمس محطات وخمس ألعاب. اتبع التلميحات من ملعب السطوح لحد المطعم على النيل، واتعرّف على الاستوديو المصري ورا الألعاب.')}</p>
+ <div class="actions"><a class="btn" href="studio.html">${t('Explore the map','استكشف الخريطة')} ${arrow}</a><button class="play">${play}</button></div></div></div></section>
  <section class="wrap block help"><h2>${t('Need a hand?','محتاج مساعدة؟')}</h2><a class="btn" href="support.html">${t('Player support','دعم اللاعبين')} ${arrow}</a></section>`
 }
 function detail(g){
  return `<section class="banner" style="--tone:${g.color}"><div class="wrap detail">
  <img src="media/${g.icon}" alt=""><div><a href="index.html#games">‹ ${t('All games','كل الألعاب')}</a>
  <h1><bdi>${g.title}</bdi></h1><strong>${label(g.genre)} · ${platform(g)}</strong><p>${label(g.copy)}</p>
- <a class="btn" href="#gallery">${t('See screenshots','شاهد الصور')} ↓</a></div></div></section>
+ <div class="actions"><a class="btn" href="#challenge">${t("Play a challenge","العب التحدّي")} ↓</a><a href="#gallery">${t('See screenshots','شاهد الصور')} ↓</a></div></div></div></section>
+ ${challengePanel(g)}
  <section id="gallery" class="wrap block"><h2>${t('Game preview','معاينة اللعبة')}</h2>
  <div class="shots">${g.shots.map((src,i)=>`<button data-shot="${i}"><img src="media/${src}" alt="${g.title} — ${i+1}" loading="lazy"></button>`).join('')}</div>
  <p>${t('Development images. The final game may look different.','صور من مرحلة التطوير. الشكل النهائي ممكن يختلف.')}</p>
@@ -75,8 +80,8 @@ document.documentElement.lang=ar?'ar':'en'
 document.body.innerHTML=`<header><div class="wrap top">${logo}<nav id="links">${nav}</nav>
 <button id="lang" lang="${ar?'en':'ar'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>${t('العربية','English')}</button>
 <button id="menu" aria-controls="links" aria-expanded="false" aria-label="${t('Menu','القائمة')}">☰</button></div></header>
-<main>${home?front():current?detail(current):page==='legal'?policies():support()}</main>
-<footer><div class="wrap top">${logo}<div class="links">${nav}</div><span dir="ltr">© ASSC Studio</span></div></footer>
+<main>${home?front():page==='studio'?studioPage():current?detail(current):page==='legal'?policies():support()}</main>
+<footer><div class="wrap top">${logo}<div class="links">${nav}</div><span dir="ltr">© ASSC Studio · Egypt</span></div></footer>
 <dialog aria-label="${t('Media viewer','عارض الوسائط')}"><button id="close" aria-label="${t('Close','إغلاق')}">×</button><div id="viewer"></div></dialog>`
 $('#lang').onclick=()=>{
  try{localStorage.setItem('language',ar?'en':'ar')}catch{}
@@ -100,7 +105,7 @@ const dialog=$('dialog'),viewer=$('#viewer')
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onclose=()=>viewer.replaceChildren()
-document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('button.play').forEach(b=>b.onclick=()=>{
  viewer.innerHTML='<video controls playsinline autoplay src="media/intro.mp4"></video>'
  dialog.showModal()
 })
@@ -113,4 +118,4 @@ function show(i){
 }
 document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>{show(+b.dataset.shot);dialog.showModal()})
 dialog.onkeydown=e=>{if(current && ['ArrowLeft','ArrowRight'].includes(e.key))show(shot+(e.key==='ArrowLeft'?-1:1))}
-
+initActivities()

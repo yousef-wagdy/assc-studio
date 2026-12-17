@@ -1,0 +1,79 @@
+.egypt{display:flex;align-items:center;gap:10px;width:fit-content;font-size:16px;margin-bottom:14px}
+.flag{width:30px;height:20px;border-radius:3px;background:radial-gradient(circle,#c89621 0 10%,transparent 11%),linear-gradient(#db1734 33%,white 33% 66%,#121212 66%);box-shadow:0 0 0 1px #8884}
+.hero .egypt:hover{color:#ffdf47}
+.hero h1{font-size:clamp(42px,5.2vw,96px)}
+.hero p{margin:14px 0 20px}
+.postcard,.map{position:relative;display:block}
+.postcard img,.map img{display:block;width:100%;aspect-ratio:1672/941}
+.postcard img{border-radius:26px;box-shadow:0 12px 34px #10255625}
+.postcard span,#clue b{background:#102556;color:#ffdf47;border-radius:25px;padding:6px 16px;white-space:nowrap}
+.postcard span{position:absolute;top:14px;left:14px;direction:ltr}
+.journey{padding:42px 0 72px}
+.intro,.challenge{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.intro h1{font-size:clamp(38px,4.6vw,70px)}
+.intro p{margin:0 0 15px}
+.intro .play,.intro .egypt,.challenge a{color:var(--blue)}
+.hunt{margin:36px auto 0;border-radius:28px;box-shadow:0 10px 40px #1225591a;overflow:hidden}
+#clue,#found{display:flex;align-items:center;gap:20px;padding:16px 24px;font-weight:700}
+#clue{background:#eaf4ff;font-size:20px}
+#found:empty{display:none}
+#found{justify-content:space-between;flex-wrap:wrap}
+#found img{width:48px}
+.map button{position:absolute;transform:translate(-50%,-50%);width:clamp(40px,4vw,60px);aspect-ratio:1;border:3px solid white;border-radius:50%;background:#ffdd39;box-shadow:0 4px 0 #c87903,0 7px 20px #0007;font:700 26px Fredoka,system-ui}
+.map button.done{background:var(--blue);color:#ffe158;box-shadow:0 4px 0 #043199}
+.map button:hover{transform:translate(-50%,-50%) scale(1.13)}
+#passport{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#passport a{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:20px;background:white;padding:18px 8px;gap:10px}
+#passport img{width:72px;border-radius:18px}
+#passport span{margin-top:auto;color:var(--blue)}
+.detail .actions{margin-top:26px;flex-wrap:wrap}
+.detail .actions .btn{margin:0}
+.challenge{padding:54px 0}
+.challenge h2{margin-top:10px}
+.challenge strong{color:#1254bc}
+.console{background:white;border-radius:24px;box-shadow:0 10px 28px #134eb714;text-align:center;padding:28px 18px}
+.console .btn{margin:auto}
+#board:not(:empty){margin:0 auto 15px;max-width:410px}
+#score:not(:empty){margin-bottom:18px;font-weight:bold}
+#board button{background:#e9f2ff;border-radius:14px;padding:10px;margin:3px;min-width:44px}
+#board button:hover{background:#cde4ff}
+.order{margin-bottom:14px}
+.order img{width:19%}
+#board button img{width:clamp(42px,5vw,78px)}
+#board strong{display:block;margin:0 0 14px}
+.lights,.nests{display:grid;grid-template-columns:repeat(3,1fr)}
+.nests{grid-template-columns:repeat(4,1fr)}
+#board.lights,#board.nests{max-width:320px;font-size:26px}
+#board.lights button[aria-pressed=true]{background:#ffdc49}
+.track{height:52px;background:#123879;border-radius:28px;position:relative;margin:10px 0 20px;overflow:hidden}
+.track span{background:#16ce83;position:absolute;left:45%;width:25%;height:100%}
+.track b{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:29px;animation:kick 1.42s linear infinite alternate}
+@keyframes kick{from{left:8%}to{left:92%}}
+@media(min-width:741px) and (max-width:980px){.hero .wrap{min-height:465px}.hero:before{background-position:10% center}.hero .actions{max-width:34%;flex-wrap:wrap}.hero h1{font-size:4.9vw}.hero .egypt{margin-bottom:6px}.hero p{font-size:16px}}
+@media(max-width:900px){#passport{grid-template-columns:repeat(3,1fr)}.intro,.challenge{grid-template-columns:1fr;gap:24px}}
+@media(max-width:740px){
+.hero h1,:lang(ar) .hero h1{font-size:clamp(30px,7.7vw,45px)}
+.hero .egypt{margin:8px auto;font-size:14px}
+.journey{padding:26px 0}
+#clue{font-size:16px;gap:10px;padding:12px}
+#clue b{padding:4px 9px}
+#passport{grid-template-columns:repeat(2,1fr)}
+#found .mini{font-size:16px}
+.detail .actions{gap:16px}
+.console{padding-inline:9px}
+#board.nests button{font-size:22px;padding:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+.map button:not(.done){animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 4px 0 #c87903,0 0 0 9px #fff5}}
+}
+#tour{scroll-margin-top:12px}
+#found{padding:8px 20px;color:#1546ae;background:#fffae7}
+#found img{width:34px}
+#found .mini{font-size:16px}
+.hero .actions{flex-wrap:wrap}
+@media(min-width:901px){.hunt{max-width:min(100%,124svh)}}
+@media(max-width:740px){.hero .actions{justify-content:center}}
+@media(max-width:380px){.hero .actions{gap:8px}.hero .play{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:enter .35s ease-out}}
+#studio .actions{flex-wrap:wrap}

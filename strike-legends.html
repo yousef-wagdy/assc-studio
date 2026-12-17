@@ -7,12 +7,14 @@
 <meta name="description" content="Build a career one chance at a time. Pick your angle on a free kick, beat the keeper in a one-on-one and work your way into the starting lineup.">
 <meta property="og:image" content="https://yousef-wagdy.github.io/assc-studio/media/app_icon_preview.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="main.css?v=eg2">
 <script defer src="catalog.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="activities.css">
+<script defer src="activities.js"></script>
+<script defer src="app.js?v=eg2"></script>
 </head>
 <body data-page="strike-legends"><header><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><nav id="links"><a href="index.html#games">Our games</a>
-<a href="index.html#studio">About us</a>
+<a href="studio.html">Our studio</a>
 <a href="support.html">Support</a>
 <a href="legal.html">Terms &amp; privacy</a></nav>
 <button id="lang" lang="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12H22"></path></svg>العربية</button>
@@ -20,7 +22,13 @@
 <main><section class="banner" style="--tone:#104c77"><div class="wrap detail">
  <img src="media/app_icon_preview.png" alt=""><div><a href="index.html#games">‹ All games</a>
  <h1><bdi>Strike Legends</bdi></h1><strong>Football career · Android</strong><p>Build a career one chance at a time. Pick your angle on a free kick, beat the keeper in a one-on-one and work your way into the starting lineup.</p>
- <a class="btn" href="#gallery">See screenshots ↓</a></div></div></section>
+ <div class="actions"><a class="btn" href="#challenge">Play a challenge ↓</a><a href="#gallery">See screenshots ↓</a></div></div></div></section>
+ <section id="challenge" class="more"><div class="wrap challenge">
+ <div><strong>Website mini-game</strong><h2>Penalty kick</h2><p>Shoot when the ball is in the green zone. Score three goals in five tries.</p>
+ <a href="studio.html#passport">Your challenge book <span class="arrow" aria-hidden="true">→</span></a></div>
+ <div class="console"><div id="board"></div><div role="status" id="score"></div>
+ <button class="btn" id="start">Start challenge</button></div>
+ </div></section>
  <section id="gallery" class="wrap block"><h2>Game preview</h2>
  <div class="shots"><button data-shot="0"><img src="media/chance_fk_centre_aim.png" alt="Strike Legends — 1" loading="lazy"></button><button data-shot="1"><img src="media/chance_one_on_one_flight.png" alt="Strike Legends — 2" loading="lazy"></button><button data-shot="2"><img src="media/ui_career_hub.png" alt="Strike Legends — 3" loading="lazy"></button></div>
  <p>Development images. The final game may look different.</p>
@@ -37,8 +45,8 @@ No documents published yet</div><a href="support.html?game=strike-legends">Game 
 <img loading="lazy" src="media/mic.png" alt=""><h3><bdi>SHOW TIME: Ultimate Show</bdi></h3>
 <span>Quiz show</span></a></div></div></section></main>
 <footer><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><div class="links"><a href="index.html#games">Our games</a>
-<a href="index.html#studio">About us</a>
+<a href="studio.html">Our studio</a>
 <a href="support.html">Support</a>
-<a href="legal.html">Terms &amp; privacy</a></div><span dir="ltr">© ASSC Studio</span></div></footer>
+<a href="legal.html">Terms &amp; privacy</a></div><span dir="ltr">© ASSC Studio · Egypt</span></div></footer>
 <dialog aria-label="Media viewer"><button id="close" aria-label="Close">×</button><div id="viewer"></div></dialog></body>
 </html>

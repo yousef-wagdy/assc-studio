@@ -7,12 +7,14 @@
 <meta name="description" content="Step into a TV quiz studio. Practice solo or join a room with friends on Android and Windows. In Team Decision, everyone votes before the team answer is revealed.">
 <meta property="og:image" content="https://yousef-wagdy.github.io/assc-studio/media/mic.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="main.css?v=eg2">
 <script defer src="catalog.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="activities.css">
+<script defer src="activities.js"></script>
+<script defer src="app.js?v=eg2"></script>
 </head>
 <body data-page="show-time"><header><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><nav id="links"><a href="index.html#games">Our games</a>
-<a href="index.html#studio">About us</a>
+<a href="studio.html">Our studio</a>
 <a href="support.html">Support</a>
 <a href="legal.html">Terms &amp; privacy</a></nav>
 <button id="lang" lang="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12H22"></path></svg>العربية</button>
@@ -20,7 +22,13 @@
 <main><section class="banner" style="--tone:#86217e"><div class="wrap detail">
  <img src="media/mic.png" alt=""><div><a href="index.html#games">‹ All games</a>
  <h1><bdi>SHOW TIME: Ultimate Show</bdi></h1><strong>Quiz show · Android &amp; Windows</strong><p>Step into a TV quiz studio. Practice solo or join a room with friends on Android and Windows. In Team Decision, everyone votes before the team answer is revealed.</p>
- <a class="btn" href="#gallery">See screenshots ↓</a></div></div></section>
+ <div class="actions"><a class="btn" href="#challenge">Play a challenge ↓</a><a href="#gallery">See screenshots ↓</a></div></div></div></section>
+ <section id="challenge" class="more"><div class="wrap challenge">
+ <div><strong>Website mini-game</strong><h2>Egypt quiz</h2><p>Get three answers right to win.</p>
+ <a href="studio.html#passport">Your challenge book <span class="arrow" aria-hidden="true">→</span></a></div>
+ <div class="console"><div id="board"></div><div role="status" id="score"></div>
+ <button class="btn" id="start">Start challenge</button></div>
+ </div></section>
  <section id="gallery" class="wrap block"><h2>Game preview</h2>
  <div class="shots"><button data-shot="0"><img src="media/studio_wide_high.png" alt="SHOW TIME: Ultimate Show — 1" loading="lazy"></button><button data-shot="1"><img src="media/gameplay_presenter_high.png" alt="SHOW TIME: Ultimate Show — 2" loading="lazy"></button><button data-shot="2"><img src="media/props_podium_closeup_high.png" alt="SHOW TIME: Ultimate Show — 3" loading="lazy"></button></div>
  <p>Development images. The final game may look different.</p>
@@ -37,8 +45,8 @@ No documents published yet</div><a href="support.html?game=show-time">Game suppo
 <img loading="lazy" src="media/app_icon_preview.png" alt=""><h3><bdi>Strike Legends</bdi></h3>
 <span>Football career</span></a></div></div></section></main>
 <footer><div class="wrap top"><a class="logo" href="index.html"><img src="media/wordmark.png" alt="ASSC Studio"></a><div class="links"><a href="index.html#games">Our games</a>
-<a href="index.html#studio">About us</a>
+<a href="studio.html">Our studio</a>
 <a href="support.html">Support</a>
-<a href="legal.html">Terms &amp; privacy</a></div><span dir="ltr">© ASSC Studio</span></div></footer>
+<a href="legal.html">Terms &amp; privacy</a></div><span dir="ltr">© ASSC Studio · Egypt</span></div></footer>
 <dialog aria-label="Media viewer"><button id="close" aria-label="Close">×</button><div id="viewer"></div></dialog></body>
 </html>

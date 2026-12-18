@@ -32,6 +32,7 @@ function advance(step){
  if(slides.length){
   position=(position+slides.length+step)%slides.length
   slides.forEach((s,i)=>s.hidden=i!==position)
+  all('[data-slide]').forEach((b,i)=>b.setAttribute('aria-pressed',position===i))
   $('#number').textContent='0'+(position+1)
   $('.progress i').style.width=(position+1)*100/slides.length+'%'
  }else{
@@ -43,6 +44,7 @@ function advance(step){
   else strip.scrollBy({left:delta*strip.clientWidth*.72})
  }
 }
+all('[data-slide]').forEach((b,i)=>b.onclick=()=>advance(i-position))
 all('[data-step]').forEach(b=>b.onclick=()=>advance(+b.dataset.step))
 const hero=$('.hero')
 if(hero){
@@ -74,7 +76,25 @@ $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onclose=()=>viewer.replaceChildren()
 all('[data-film]').forEach(b=>b.onclick=()=>{
- viewer.innerHTML='<video controls playsinline autoplay src="media/intro.mp4"></video>'
+ const reel=b.dataset.film==='portfolio'
+ const video=document.createElement('video')
+ video.src=reel?'media/portfolio.mp4':'media/intro.mp4'
+ video.autoplay=video.controls=video.playsInline=true
+ viewer.replaceChildren(video)
+ if(reel){
+  const chapters=document.createElement('div')
+  chapters.className='chapters'
+  const times=[4,9,14,19,24]
+  const controls=['Chef’s Harbor','Egg Wars','Tangle Island','Strike Legends','Show Time'].map((name,i)=>{
+   const btn=document.createElement('button')
+   btn.textContent=name
+   btn.onclick=()=>{video.currentTime=times[i]+.2;video.play().catch(()=>{})}
+   chapters.append(btn)
+   return btn
+  })
+  video.ontimeupdate=()=>controls.forEach((btn,i)=>btn.setAttribute('aria-current',video.currentTime>=times[i]&&video.currentTime<times[i]+5))
+  viewer.append(chapters)
+ }
  dialog.showModal()
 })
 const genre=$('#genre')
@@ -103,4 +123,24 @@ if($('form'))$('form').onsubmit=e=>{
  e.preventDefault()
  const msg=$('textarea').value.trim()
  if(msg)location.href='mailto:assc.studio1@gmail.com?subject='+encodeURIComponent('ASSC Studio — '+$('#topic').selectedOptions[0].textContent)+'&body='+encodeURIComponent(msg)
+}
+const slider=$('.compare input')
+if(slider){
+ const setSplit=()=>$('.compare').style.setProperty('--split',slider.value+'%')
+ slider.oninput=setSplit
+ $('#place').onchange=()=>{
+  all('.compare img').forEach((img,i)=>img.src='media/'+$('#place').value+(i?'_broken.webp':'_fixed.webp'))
+  slider.value=50
+  setSplit()
+ }
+}
+if(shots.length){
+ let touch
+ viewer.addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true})
+ viewer.addEventListener('touchend',e=>{
+  if(!touch)return
+  const dx=touch.clientX-e.changedTouches[0].clientX
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(touch.clientY-e.changedTouches[0].clientY))display(photo+Math.sign(dx))
+  touch=null
+ })
 }

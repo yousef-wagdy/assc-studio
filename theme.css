@@ -180,3 +180,61 @@ nav .contact{display:none}
 @media(min-width:741px) and (max-width:940px){.slide p{max-width:46%}.slide .actions{gap:16px}.slide .btn{padding:13px 16px;gap:10px}}
 @media(min-width:741px){.slide:not(:first-child):after{background:linear-gradient(90deg,#000e,transparent 85%),linear-gradient(0deg,#000b,transparent 30%)}}
 @media(max-width:740px){.slide:nth-child(3) p{font-size:15px}.slide:nth-child(3):after{background:linear-gradient(0deg,#060606 44%,transparent 75%)}}
+/* Game artwork, portfolio chapters and scene comparisons */
+.previews,.chapters{display:flex;align-items:center;justify-content:center;gap:10px}
+.previews button{border:1px solid transparent;border-radius:4px;padding:3px;opacity:.7}
+.previews button:hover,.previews [aria-pressed=true]{border-color:white;opacity:1;transform:translateY(-3px)}
+.previews img{display:block;width:clamp(62px,5.3vw,110px);aspect-ratio:1.86;object-fit:cover;border-radius:2px}
+.chapters{flex-wrap:wrap;margin-top:14px}
+.chapters button{border:1px solid #555;border-radius:4px;font-size:14px;padding:7px 13px;background:#111}
+.chapters [aria-current=true]{background:white;color:black}
+.movie small{font:500 12px Space;color:#ccc;direction:ltr}
+.gamehero{position:relative;isolation:isolate;overflow:hidden;background:#060606}
+.gamehero>img,.gamehero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.gamehero>img{width:81%;inset-inline-start:auto}
+.gamehero:after{content:"";background:linear-gradient(90deg,#060606 19%,#060606de 33%,transparent 76%),linear-gradient(0deg,#0009,transparent 40%)}
+.gamehero .wrap{min-height:clamp(515px,42vw,760px);display:flex;align-items:center}
+.gamehero .wrap>div{max-width:46%}
+.gamehero small{display:block;margin:18px 0}
+.gamehero p,.slide:not(:first-child) p{color:#eee;text-shadow:0 1px 8px black}
+[dir=rtl] .gamehero:after,[dir=rtl] .gamehero>img{transform:scaleX(-1)}
+#place{width:auto}
+.compare{--split:50%;position:relative;overflow:hidden;aspect-ratio:2064/1152;border-radius:6px}
+.compare img,.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.compare img+img{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid white;outline-offset:4px}
+.compare span{position:absolute;background:#000b;padding:6px 14px;top:12px;left:12px;border-radius:4px}
+.compare span+span{left:auto;right:12px}
+.compare b{display:grid;place-items:center;position:absolute;background:white;color:black;top:50%;left:var(--split);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;font-size:24px}
+.compare b:before,.compare b:after{content:"";position:absolute;bottom:100%;height:100vh;width:2px;background:#fff}
+.compare b:after{top:100%}
+.game0 .cover img{object-position:70% center}
+@media(min-width:741px){
+.slide:not(:first-child)>img{object-position:52% center}
+.slide:not(:first-child):after{background:linear-gradient(90deg,#000e,#0009 37%,transparent 80%),linear-gradient(0deg,#000e,transparent 34%)}
+.slide:not(:first-child) h2{font-size:clamp(54px,6vw,108px)}
+.slide:not(:first-child) p{max-width:min(42%,490px)}
+}
+@media(max-width:1020px){
+.previews{gap:5px}.previews img{width:48px}
+.gamehero .wrap>div{max-width:59%}
+}
+@media(max-width:800px){.previews{display:none}}
+@media(max-width:740px){
+.gamehero>img{width:100%;height:63vw;object-position:center}
+.gamehero{padding-top:52vw}
+.gamehero:after{background:linear-gradient(transparent 32vw,#060606 63vw)}
+.gamehero .wrap{min-height:0;padding-top:0}
+.gamehero .wrap>div{max-width:100%}
+.slide:not(:first-child)>img{object-position:50% center;height:53%}
+.slide:nth-child(2)>img{object-position:77% center}
+.slide:not(:first-child):after{background:linear-gradient(0deg,#060606 47%,transparent 73%,#0005)}
+.slide:not(:first-child) p{font-size:15px}
+.movie small{display:none}
+.chapters{gap:5px}
+.chapters button{font-size:12px;padding:6px 8px}
+#place{padding:8px}
+.compare span{font-size:13px;top:6px;padding:3px 8px}
+}
+@media(max-height:600px){#viewer video{max-height:52svh}}

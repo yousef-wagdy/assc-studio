@@ -8,7 +8,7 @@ const pic = (src, alt='', lazy=true)=>`<img ${lazy?'loading="lazy"':''} src="med
 const arrow='<span class="arrow" aria-hidden="true">↗</span>'
 const email=`<a class="under" dir="ltr" href="mailto:${mail}">${mail}</a>`
 const platforms='Android · iOS · PC (Steam)'
-const covers=['pier_fixed.webp','icon_512_play.png','gameplay_03.png','chance_fk_centre_aim.png','mic.png']
+const covers=['harbor.webp','tangle.webp','egg.webp','strike.webp','show.webp']
 const genres=['puzzle','puzzle','adventure','sports','quiz']
 for(const ar of [false,true]){
 const t=(en,eg)=>ar?eg:en
@@ -22,6 +22,7 @@ const cairo=t('Cairo, Egypt','القاهرة، مصر')
 const fullName='<bdi>Advanced Systems &amp; Software Company</bdi>'
 const statement=t('Independent game development and publishing studio based in Cairo, Egypt.','استوديو مصري مستقل لتطوير الألعاب ونشرها، مقرّه القاهرة.')
 const logo=link('index',pic('wordmark.png','ASSC Studio',false),'logo')
+const reel=`<button class="movie" data-film="portfolio"><i aria-hidden="true"></i>${t('Watch showreel','شاهد العرض')}<small dir="ltr">00:32</small></button>`
 const movie=`<button class="movie" data-film><i aria-hidden="true"></i>${t('Watch intro','شاهد المقدمة')}</button>`
 const nav=['index','games','studio','news','careers','support']
 const links=keys=>keys.map(key=>link(key)).join('')
@@ -36,7 +37,7 @@ const slideButtons=`<div class="controls"><button data-step="-1" aria-label="${t
 const gameCard=g=>{
  const i=games.indexOf(g)
  return `<a class="card game${i}" data-genre="${genres[i]}" data-pc="${!!g.pc}" href="${url(g.slug)}">
- <div class="cover">${pic(covers[i])}${i===0?pic('chef.png'):''}</div>
+ <div class="cover">${pic(covers[i])}</div>
  <div class="row"><h3><bdi>${g.title}</bdi></h3>${arrow}</div><small>${t(...g.genre)} · ${g.pc?'Android + Windows':'Android'}</small></a>`
 }
 const featured=`<section id="games" class="wrap block"><div class="row"><h2>${t('Featured games','ألعاب مختارة')}</h2>${link('games',t('All games','كل الألعاب')+' '+arrow,'under')}</div>
@@ -49,13 +50,12 @@ const newsData=[
 const feed=`<div class="feed">${newsData.map(([slug,img,title,copy])=>`<article>${pic(img)}<div><small>${titles[slug]}</small><h3>${title}</h3><p>${copy}</p>${link(slug,t('Explore game','اكتشف اللعبة')+' '+arrow,'under')}</div></article>`).join('')}</div>`
 function home(){
  const slides=[
- ['orbit.png',t('Cairo, Egypt','القاهرة، مصر'),t('WE BUILD WORLDS.','نصنع عوالم.')+'<br><em>'+t('YOU LIVE THEM.','وأنتم تعيشونها.')+'</em>',statement,cta('games',t('Explore games','استكشف الألعاب'))+movie],
- ['cairo.png',titles.studio,t('Based in Cairo.','من القاهرة.')+'<br><em>ASSC Studio</em>',fullName,cta('studio',t('Our story','قصتنا'))],
- ['pier_fixed.webp',t('Game spotlight','لعبة مختارة'),'Chef’s Harbor',t(...games[0].copy),cta('chefs-harbor',t('Explore game','صفحة اللعبة'))]
+ ['orbit.png',t('Cairo, Egypt','القاهرة، مصر'),t('WE BUILD WORLDS.','نصنع عوالم.')+'<br><em>'+t('YOU LIVE THEM.','وأنتم تعيشونها.')+'</em>',statement,cta('games',t('Explore games','استكشف الألعاب'))+reel],
+ ...games.map((g,i)=>[covers[i],t(...g.genre),g.title,t(...g.copy),cta(g.slug,t('Explore game','صفحة اللعبة'))])
  ]
  return `<section class="hero" aria-label="ASSC Studio">
  ${slides.map(([image,kicker,title,copy,buttons],i)=>`<div class="slide" ${i?'hidden':''}>${pic(image,'',!!i)}<div class="wrap">${tag(kicker)}<${i?'h2':'h1'}>${title}</${i?'h2':'h1'}><p>${copy}</p><div class="actions">${buttons}</div></div></div>`).join('')}
- <div class="wrap slidebar"><div class="progress" dir="ltr"><span id="number" aria-live="polite">01</span><div><i></i></div>03</div>${slideButtons}</div></section>
+ <div class="wrap slidebar"><div class="progress" dir="ltr"><span id="number" aria-live="polite">01</span><div><i></i></div>06</div><div class="previews">${slides.map(([img],i)=>`<button data-slide="${i}" aria-label="${i?games[i-1].title:'ASSC Studio'}" aria-pressed="${!i}">${pic(img)}</button>`).join('')}</div>${slideButtons}</div></section>
  ${featured}<section id="studio" class="banner photo">${pic('cairo.png')}<div class="wrap">${tag(t('The studio','الاستوديو'))}<h2>${t('Made in Egypt','صُنع في مصر')}</h2><p>${t('Founded by Yousef Wagdy in Cairo, ASSC Studio develops games for mobile and PC.','أسّس يوسف وجدي استوديو ASSC في القاهرة لتطوير ألعاب الموبايل والكمبيوتر.')}</p>${cta('studio',t('Meet ASSC','تعرّف علينا'))}</div></section>
  <section class="wrap block"><div class="row"><h2>${t('Studio news','أخبار الاستوديو')}</h2>${link('news',t('All updates','كل الأخبار')+' '+arrow,'under')}</div>${feed}</section>${invite}`
 }
@@ -65,11 +65,18 @@ function library(){
  <select aria-label="${t('Genre','النوع')}" id="genre">${[t('All genres','كل الأنواع'),t('Puzzle','ألغاز'),t('Adventure','مغامرة'),t('Sports','رياضة'),t('Quiz','مسابقات')].map((v,i)=>`<option value="${['','puzzle','adventure','sports','quiz'][i]}">${v}</option>`).join('')}</select></div>
  <div class="grid">${games.map(gameCard).join('')}</div><button class="under" hidden id="reset">${t('No matches. Reset filters','لا توجد نتائج. اعرض الكل')}</button></section>`
 }
+const compare=`<section class="wrap block"><div class="row"><h2>${t('The renovation','قبل التجديد وبعده')}</h2>
+ <select id="place" aria-label="${t('Choose location','اختار المكان')}"><option value="pier">${t('Pier','الرصيف')}</option><option value="kitchen">${t('Kitchen','المطبخ')}</option><option value="garden">${t('Garden','الحديقة')}</option></select></div>
+ <p>${t('Drag the divider to see how each space changes.','اسحب الفاصل وشوف الفرق في كل مكان.')}</p>
+ <div class="compare" dir="ltr">${pic('pier_fixed.webp',t('After','بعد'))}${pic('pier_broken.webp',t('Before','قبل'))}
+ <span>${t('Before','قبل')}</span><span>${t('After','بعد')}</span><b aria-hidden="true">↔</b>
+ <input aria-label="${t('Before and after','قبل وبعد')}" type="range" min="0" max="100" value="50"></div></section>`
 const docs=g=>g.privacy?`<a href="${g.privacy}">${t('Privacy policy','الخصوصية')} ↗</a> <a href="${g.terms}">${t('Terms of service','شروط الاستخدام')} ↗</a>`:t('Documents not yet published','لم تُنشر المستندات بعد')
 function game(g){
- return `<section class="wrap block gameintro">${pic(g.icon,'',false)}<div>${tag(t(...g.genre))}<h1><bdi>${g.title}</bdi></h1><small>${g.pc?'Android + Windows':'Android'} · ${t('In development','قيد التطوير')}</small>
- <p>${t(...g.copy)}</p><div class="actions"><a class="btn" href="#gallery">${t('View gallery','معرض الصور')} ↓</a><a href="${url('support')}?game=${g.slug}">${t('Game support','دعم اللعبة')} ${arrow}</a></div></div></section>
- <section class="panel"><div id="gallery" class="wrap block"><div class="row"><h2>${t('Gallery','معرض الصور')}</h2>${slideButtons}</div><div class="gallery" tabindex="0">${g.shots.map((s,i)=>`<button data-shot="${i}">${pic(s,g.title+' '+(i+1))}</button>`).join('')}</div><div class="actions">${docs(g)}</div></div></section>
+ return `<section class="gamehero game${games.indexOf(g)}">${pic(covers[games.indexOf(g)],'',false)}<div class="wrap block"><div>${tag(t(...g.genre))}<h1><bdi>${g.title}</bdi></h1><small>${g.pc?'Android + Windows':'Android'} · ${t('In development','قيد التطوير')}</small>
+ <p>${t(...g.copy)}</p><div class="actions"><a class="btn" href="#gallery">${t('View gallery','معرض الصور')} ↓</a><a href="${url('support')}?game=${g.slug}">${t('Game support','دعم اللعبة')} ${arrow}</a></div></div></div></section>
+${g.slug==='chefs-harbor'?compare:''}
+ <section class="panel"><div id="gallery" class="wrap block"><div class="row"><h2>${t('Development gallery','صور من التطوير')}</h2>${slideButtons}</div><div class="gallery" tabindex="0">${g.shots.map((s,i)=>`<button data-shot="${i}">${pic(s,g.title+' '+(i+1))}</button>`).join('')}</div><div class="actions">${docs(g)}</div></div></section>
  <section class="wrap block"><h2>${t('More games','ألعاب أخرى')}</h2><div class="grid">${games.filter(x=>x!==g).slice(0,3).map(gameCard).join('')}</div></section>`
 }
 const sheet=(title,body)=>`<section class="wrap sheet"><h2>${title}</h2><div>${body}</div></section>`
@@ -96,7 +103,7 @@ const legal=banner(titles.legal,t('Game policies','مستندات الألعاب
 const deletion=banner(titles.support,t('Account deletion','حذف الحساب'),t('To ask about an account or request deletion, contact the team from the email associated with your game, if applicable.','للاستفسار عن حساب أو طلب حذفه، راسل الفريق من البريد المرتبط باللعبة إن وُجد.'))+
 sheet(t('What to include','تفاصيل الطلب'),`<p>${t('Include the game title, platform and player ID if available. Never send a password or verification code. The team can confirm which account options apply to your game.','اذكر اسم اللعبة والمنصة ومعرّف اللاعب إن وُجد. لا ترسل كلمة مرور أو رمز تحقق. سيؤكد الفريق الخيارات المتاحة للعبتك.')}</p><a class="btn" href="mailto:${mail}?subject=Account%20deletion">${t('Request by email','اطلب الحذف عبر البريد')} ${arrow}</a>`)
 const careers=banner('ASSC Studio',titles.careers,t('There are no open positions at the moment. Future openings will be listed here.','لا توجد وظائف متاحة حاليًا. سننشر الفرص الجديدة هنا عند توفرها.'),'cairo.png')+sheet(t('Our team','فريقنا'),`<p>${statement}</p>${cta('studio')}`)
-const press=banner('ASSC Studio',titles.press,statement)+sheet(t('Studio assets','مواد الاستوديو'),`${pic('studio.png','ASSC Studio')}<p>${t('Download the studio wordmark, banner, intro video and game artwork.','حمّل شعار الاستوديو والبنر وفيديو المقدمة وصور الألعاب.')}</p><a class="btn" download href="media/ASSC-Press-Kit.zip">${t('Download ZIP','تحميل ZIP')} ↓</a>`)+sheet(t('Press enquiries','للتواصل الصحفي'),email)
+const press=banner('ASSC Studio',titles.press,statement)+sheet(t('Studio assets','مواد الاستوديو'),`${pic('studio.png','ASSC Studio')}<p>${t('Download the studio wordmark, banner, intro video and game artwork.','حمّل شعار الاستوديو والبنر وفيديو المقدمة وصور الألعاب.')}</p><a class="btn" download href="media/ASSC-Press-Kit.zip">${t('Download ZIP','تحميل ZIP')} ↓</a>`)+sheet(t('Game showcase','عرض الألعاب'),`${reel}<p>${t('Promotional artwork and development screenshots from our five games.','رسومات دعائية ولقطات من نسخ التطوير لألعابنا الخمس.')}</p><a class="under" download href="media/portfolio.mp4">${t('Download MP4','تحميل الفيديو')} ↓</a>`)+sheet(t('Press enquiries','للتواصل الصحفي'),email)
 const pages={index:home(),games:library(),news:banner('ASSC Studio',t('Development news','أخبار التطوير'))+`<div class="wrap block">${feed}</div>`,studio,legal,press,careers,contact,support,deletion,404:banner('404',titles[404])+`<div class="wrap block">${cta('index')}</div>`}
 games.forEach(g=>pages[g.slug]=game(g))
 for(const [key,body] of Object.entries(pages)){
@@ -107,9 +114,9 @@ for(const [key,body] of Object.entries(pages)){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${key==='404'?'<base href="'+base+'">':''}
 <title>${title}</title><meta name="description" content="${title}. ${statement}">
-<meta property="og:image" content="${base}media/${games.find(g=>g.slug===key)?.icon||'orbit.png'}">
+<meta property="og:image" content="${base}media/${covers[games.findIndex(g=>g.slug===key)]||'orbit.png'}">
 <link rel="alternate" hreflang="${ar?'en':'ar'}" href="${base+url(key,true)}">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="theme.css"><script defer src="interact.js"></script></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="theme.css?v=3"><script defer src="interact.js?v=3"></script></head>
 <body class="${key==='index'?'home':''}">
 <header><div class="wrap top">${logo}<nav id="menu">${nav.map(id=>`<a ${active===id?'aria-current="page"':''} href="${url(id)}">${titles[id]}</a>`).join('')}</nav>
 <div class="tools"><a id="language" lang="${ar?'en':'ar'}" href="${url(key,true)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg>${t('العربية','EN')}</a>${link('contact',titles.contact+' '+arrow,'contact')}<button id="burger" aria-label="${t('Menu','القائمة')}" aria-controls="menu" aria-expanded="false">☰</button></div></div></header>
